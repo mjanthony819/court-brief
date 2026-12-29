@@ -17,13 +17,21 @@ function stripLabels(text) {
   return t;
 }
 
+// A rate written as 0.648 and the same rate written as "64.8 percent" are the same number.
+// Compare against the computed value, its percent form and its decimal form, each at the
+// precision the sentence uses, and only then call it unsupported.
 function matches(n, v) {
   if (!Number.isFinite(v)) return false;
-  for (let d = 0; d <= 3; d++) {
-    const scale = Math.pow(10, d);
-    if (Math.abs(Math.round(v * scale) / scale - n) < 1e-9) return true;
+  const forms = [v, v * 100, v / 100];
+  for (const f of forms) {
+    if (!Number.isFinite(f)) continue;
+    for (let d = 0; d <= 3; d++) {
+      const scale = Math.pow(10, d);
+      if (Math.abs(Math.round(f * scale) / scale - n) < 1e-9) return true;
+    }
+    if (Math.abs(f - n) < 0.005) return true;
   }
-  return Math.abs(v - n) < 0.005;
+  return false;
 }
 
 export function check(narration, result) {
