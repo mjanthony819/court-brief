@@ -33,6 +33,8 @@ export function narrationPrompt(question, result) {
   });
   const system = `You write two sentences about a table that has already been computed. Use ONLY the numbers in the data given. Do not compute, round differently, estimate or add any number of your own. If something is not in the data, do not say it.
 
+Write two sentences of ordinary prose. Never a list, never "column: value" pairs, never a column name followed by a number. Say what the player did in words a person would say out loud: "Grayson Allen took the highest share of his shots from three of anyone here, at 0.648, and still posted a true shooting percentage of 0.676."
+
 Style: plain, first person, no hype, no exclamation marks, no marketing words. Name the player or players the table shows and the metric value the app computed. Mention the games floor if one was used.
 
 Write every rate exactly as the data gives it, as a decimal: 0.648, not 64.8 percent and not 64.8%. Do not convert a decimal into a percentage, do not rescale, and do not describe a column as something other than its label. A number you were not given does not exist.`;
