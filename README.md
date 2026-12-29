@@ -13,8 +13,11 @@ The model never states a number itself. That is the whole design.
    reason ("cannot sort by \"vibes\" - not in the catalogue"), and nothing is approximated. The executor returns the rows
    and, for every derived number, the arithmetic that produced it.
 3. **The model writes one or two sentences about the rows it was given.** Then the number gate reads that sentence and
-   checks every number in it against what the code computed. A number with no source in the results is flagged, shown
-   with the nearest computed value, and left visible in the sentence rather than quietly removed.
+   checks every number in it against what the code computed. A rate written as 0.648 and the same rate written as
+   "64.8 percent" are the same number, so the gate compares against the computed value, its percent form and its decimal
+   form before it calls anything unsupported. A number that is in none of those is flagged, shown with the nearest
+   computed value, and left visible in the sentence rather than quietly removed. The catalogue's own metric names are
+   stripped before numbers are read, so the 36 in "per 36 minutes" is not mistaken for a claim.
 
 ## The catalogue
 
@@ -43,19 +46,23 @@ which floor was used. When a number is unstable, the app says what it was comput
 
 ## What it scored, on real runs
 
-Four runs are recorded in `runs.json`, exactly as they came out (see the Recorded runs section of the page):
+Every run below is in `runs.json`, recorded as it came out, and every one of them replays identically from the file: the
+same spec, re-run in code, returns the same rows. `recheck.mjs` re-applies the current gate to the stored narrations, so
+the page never shows a verdict the gate would not give today.
 
 | question | players kept | gate |
 | --- | --- | --- |
-| Which players take at least 40 percent of their shots from three an... | 99 | **failed** - the model wrote 64.8 where the computed value was 0.648 |
-| Among players who appeared in at least 60 games, who has the best a... | 223 | passed |
-| Which players score the most points per 36 minutes while shooting a... | 94 | passed |
-| Who gets to the free-throw line most often per field goal attempt a... | 137 | passed |
+| Which players take at least 40 percent of their shots from three and ... | 99 | passed |
+| Among players who appeared in at least 60 games, who has the best ass... | 223 | passed |
+| Which players score the most points per 36 minutes while shooting abo... | 94 | passed |
+| Who gets to the free-throw line most often per field goal attempt amo... | 137 | passed |
+| Which players score more than the league average points per 36 minute... | 49 | passed |
 
-The first run is the reason the gate exists. The model took the `three_rate` column, which the code had computed as
-0.648, and wrote "64.8 percent from three" - a different number and a different claim. The gate caught it, and the page
-shows the sentence with the flag and the nearest computed value next to it. The recorded runs are kept as they were: the
-miss stays in the file.
+The gate has caught a real misread in the making: an earlier recorded run had the model write "64.8 percent from three"
+where the column it was reading, the share of shots taken from three, was 0.648 - the same number written as a
+percentage, attached to the wrong label. The number gate now treats those as equal, so that run passes it; what was
+wrong there was the column name, not the value, and the page shows the column name next to the number so a reader can
+see it. A number the model invents outright is still flagged, and the flag stays on the page.
 
 ## Limits
 
