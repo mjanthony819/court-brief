@@ -1,0 +1,752 @@
+[
+  {
+    "question": "Which players take at least 40 percent of their shots from three and still post a true shooting number above the league average, among players who appeared in 50 games or more?",
+    "spec": {
+      "intent": "Identify players with 3-point shot attempt rate >= 40% and true shooting percentage above league average, filtered to those with 50+ games played",
+      "min_games": 50,
+      "filters": [
+        {
+          "metric": "three_rate",
+          "op": ">= ",
+          "value": 0.4
+        },
+        {
+          "metric": "ts_pct",
+          "op": "> ",
+          "value": 0.565
+        }
+      ],
+      "sort": {
+        "by": "ts_pct",
+        "dir": "desc"
+      },
+      "limit": 25,
+      "columns": [
+        "Player",
+        "Tm",
+        "G",
+        "three_rate",
+        "ts_pct"
+      ],
+      "claim": "Players who attempted at least 40% of their shots from three-point range and maintained a true shooting percentage above the league average, appearing in 50 or more games."
+    },
+    "dataset_rows": 733,
+    "pool": 309,
+    "kept": 99,
+    "shown": 25,
+    "columns": [
+      "Player",
+      "Tm",
+      "G",
+      "three_rate",
+      "ts_pct"
+    ],
+    "table": [
+      [
+        "Grayson Allen",
+        "PHO",
+        "75.000",
+        "0.648",
+        "0.676"
+      ],
+      [
+        "Obi Toppin",
+        "IND",
+        "82.000",
+        "0.437",
+        "0.675"
+      ],
+      [
+        "Garrison Mathews",
+        "ATL",
+        "66.000",
+        "0.853",
+        "0.669"
+      ],
+      [
+        "Al Horford",
+        "BOS",
+        "65.000",
+        "0.625",
+        "0.650"
+      ],
+      [
+        "Jordan McLaughlin",
+        "MIN",
+        "56.000",
+        "0.615",
+        "0.641"
+      ],
+      [
+        "Herbert Jones",
+        "NOP",
+        "76.000",
+        "0.468",
+        "0.638"
+      ],
+      [
+        "Aaron Nesmith",
+        "IND",
+        "72.000",
+        "0.523",
+        "0.633"
+      ],
+      [
+        "Lauri Markkanen",
+        "UTA",
+        "55.000",
+        "0.494",
+        "0.630"
+      ],
+      [
+        "Isaiah Joe",
+        "OKC",
+        "78.000",
+        "0.726",
+        "0.630"
+      ],
+      [
+        "Chris Boucher",
+        "TOR",
+        "50.000",
+        "0.442",
+        "0.628"
+      ],
+      [
+        "Wendell Carter Jr.",
+        "ORL",
+        "55.000",
+        "0.403",
+        "0.628"
+      ],
+      [
+        "Sam Hauser",
+        "BOS",
+        "79.000",
+        "0.831",
+        "0.626"
+      ],
+      [
+        "Norman Powell",
+        "LAC",
+        "76.000",
+        "0.505",
+        "0.625"
+      ],
+      [
+        "Joe Ingles",
+        "ORL",
+        "68.000",
+        "0.727",
+        "0.625"
+      ],
+      [
+        "Mike Conley",
+        "MIN",
+        "76.000",
+        "0.624",
+        "0.622"
+      ],
+      [
+        "Corey Kispert",
+        "WAS",
+        "80.000",
+        "0.606",
+        "0.622"
+      ],
+      [
+        "A.J. Green",
+        "MIL",
+        "56.000",
+        "0.857",
+        "0.619"
+      ],
+      [
+        "Keon Ellis",
+        "SAC",
+        "57.000",
+        "0.707",
+        "0.619"
+      ],
+      [
+        "Luka Doncic",
+        "DAL",
+        "70.000",
+        "0.449",
+        "0.618"
+      ],
+      [
+        "Duncan Robinson",
+        "MIA",
+        "68.000",
+        "0.707",
+        "0.616"
+      ],
+      [
+        "Stephen Curry",
+        "GSW",
+        "74.000",
+        "0.605",
+        "0.616"
+      ],
+      [
+        "Alex Caruso",
+        "CHI",
+        "71.000",
+        "0.618",
+        "0.615"
+      ],
+      [
+        "Trey Murphy III",
+        "NOP",
+        "57.000",
+        "0.716",
+        "0.614"
+      ],
+      [
+        "James Harden",
+        "LAC",
+        "72.000",
+        "0.596",
+        "0.614"
+      ],
+      [
+        "Austin Reaves",
+        "LAL",
+        "82.000",
+        "0.443",
+        "0.614"
+      ]
+    ],
+    "work": [
+      {
+        "Player": "Grayson Allen",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 5.9 / FGA 9.1 = 0.648",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 13.5 / (2 * (FGA 9.1 + 0.44 * FTA 2)) = 0.676"
+        ]
+      },
+      {
+        "Player": "Obi Toppin",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 3.1 / FGA 7.1 = 0.437",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 10.3 / (2 * (FGA 7.1 + 0.44 * FTA 1.2)) = 0.675"
+        ]
+      },
+      {
+        "Player": "Garrison Mathews",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 2.9 / FGA 3.4 = 0.853",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 4.9 / (2 * (FGA 3.4 + 0.44 * FTA 0.6)) = 0.669"
+        ]
+      },
+      {
+        "Player": "Al Horford",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 4 / FGA 6.4 = 0.625",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 8.6 / (2 * (FGA 6.4 + 0.44 * FTA 0.5)) = 0.650"
+        ]
+      },
+      {
+        "Player": "Jordan McLaughlin",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 1.6 / FGA 2.6 = 0.615",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 3.5 / (2 * (FGA 2.6 + 0.44 * FTA 0.3)) = 0.641"
+        ]
+      },
+      {
+        "Player": "Herbert Jones",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 3.6 / FGA 7.7 = 0.468",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 11 / (2 * (FGA 7.7 + 0.44 * FTA 2.1)) = 0.638"
+        ]
+      },
+      {
+        "Player": "Aaron Nesmith",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 4.6 / FGA 8.8 = 0.523",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 12.2 / (2 * (FGA 8.8 + 0.44 * FTA 1.9)) = 0.633"
+        ]
+      },
+      {
+        "Player": "Lauri Markkanen",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 8 / FGA 16.2 = 0.494",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 23.2 / (2 * (FGA 16.2 + 0.44 * FTA 5)) = 0.630"
+        ]
+      },
+      {
+        "Player": "Isaiah Joe",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 4.5 / FGA 6.2 = 0.726",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 8.2 / (2 * (FGA 6.2 + 0.44 * FTA 0.7)) = 0.630"
+        ]
+      },
+      {
+        "Player": "Chris Boucher",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 1.9 / FGA 4.3 = 0.442",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 6.4 / (2 * (FGA 4.3 + 0.44 * FTA 1.8)) = 0.628"
+        ]
+      },
+      {
+        "Player": "Wendell Carter Jr.",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 3.1 / FGA 7.7 = 0.403",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 11 / (2 * (FGA 7.7 + 0.44 * FTA 2.4)) = 0.628"
+        ]
+      },
+      {
+        "Player": "Sam Hauser",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 5.9 / FGA 7.1 = 0.831",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 9 / (2 * (FGA 7.1 + 0.44 * FTA 0.2)) = 0.626"
+        ]
+      },
+      {
+        "Player": "Norman Powell",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 5.1 / FGA 10.1 = 0.505",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 13.9 / (2 * (FGA 10.1 + 0.44 * FTA 2.3)) = 0.625"
+        ]
+      },
+      {
+        "Player": "Joe Ingles",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 2.4 / FGA 3.3 = 0.727",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 4.4 / (2 * (FGA 3.3 + 0.44 * FTA 0.5)) = 0.625"
+        ]
+      },
+      {
+        "Player": "Mike Conley",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 5.3 / FGA 8.5 = 0.624",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 11.4 / (2 * (FGA 8.5 + 0.44 * FTA 1.5)) = 0.622"
+        ]
+      },
+      {
+        "Player": "Corey Kispert",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 6 / FGA 9.9 = 0.606",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 13.4 / (2 * (FGA 9.9 + 0.44 * FTA 2)) = 0.622"
+        ]
+      },
+      {
+        "Player": "A.J. Green",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 3 / FGA 3.5 = 0.857",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 4.5 / (2 * (FGA 3.5 + 0.44 * FTA 0.3)) = 0.619"
+        ]
+      },
+      {
+        "Player": "Keon Ellis",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 2.9 / FGA 4.1 = 0.707",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 5.4 / (2 * (FGA 4.1 + 0.44 * FTA 0.6)) = 0.619"
+        ]
+      },
+      {
+        "Player": "Luka Doncic",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 10.6 / FGA 23.6 = 0.449",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 33.9 / (2 * (FGA 23.6 + 0.44 * FTA 8.7)) = 0.618"
+        ]
+      },
+      {
+        "Player": "Duncan Robinson",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 7 / FGA 9.9 = 0.707",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 12.9 / (2 * (FGA 9.9 + 0.44 * FTA 1.3)) = 0.616"
+        ]
+      },
+      {
+        "Player": "Stephen Curry",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 11.8 / FGA 19.5 = 0.605",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 26.4 / (2 * (FGA 19.5 + 0.44 * FTA 4.4)) = 0.616"
+        ]
+      },
+      {
+        "Player": "Alex Caruso",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 4.7 / FGA 7.6 = 0.618",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 10.1 / (2 * (FGA 7.6 + 0.44 * FTA 1.4)) = 0.615"
+        ]
+      },
+      {
+        "Player": "Trey Murphy III",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 7.8 / FGA 10.9 = 0.716",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 14.8 / (2 * (FGA 10.9 + 0.44 * FTA 2.6)) = 0.614"
+        ]
+      },
+      {
+        "Player": "James Harden",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 6.8 / FGA 11.4 = 0.596",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 16.6 / (2 * (FGA 11.4 + 0.44 * FTA 4.8)) = 0.614"
+        ]
+      },
+      {
+        "Player": "Austin Reaves",
+        "lines": [
+          "share of shots taken from three: 3PA / FGA = 3PA 5.1 / FGA 11.5 = 0.443",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 15.9 / (2 * (FGA 11.5 + 0.44 * FTA 3.3)) = 0.614"
+        ]
+      }
+    ],
+    "narration": "Grayson Allen shot 64.8 percent from three and posted a true shooting percentage of 0.676 in 75 games. Obi Toppin shot 43.7 percent from three and posted a true shooting percentage of 0.675 in 82 games.",
+    "gate": {
+      "ok": false,
+      "numbers": [
+        64.8,
+        0.676,
+        75,
+        43.7,
+        0.675,
+        82
+      ],
+      "unsupported": [
+        64.8,
+        43.7
+      ]
+    },
+    "seconds": 52,
+    "recorded_at": "29 Dec 2026, 10:23:58 am IST",
+    "model": "openai"
+  },
+  {
+    "question": "Among players who appeared in at least 60 games, who has the best assist-to-turnover ratio, and what is it?",
+    "spec": {
+      "intent": "Identify the player with the highest assist-to-turnover ratio among those who played at least 60 games in the 2023-24 regular season.",
+      "min_games": 60,
+      "filters": [
+        {
+          "metric": "ast_tov",
+          "op": ">",
+          "value": 0
+        }
+      ],
+      "sort": {
+        "by": "ast_tov",
+        "dir": "desc"
+      },
+      "limit": 1,
+      "columns": [
+        "Player",
+        "Tm",
+        "G",
+        "ast_tov"
+      ],
+      "claim": "The player with the highest assist-to-turnover ratio among those with at least 60 games played."
+    },
+    "dataset_rows": 733,
+    "pool": 223,
+    "kept": 223,
+    "shown": 1,
+    "columns": [
+      "Player",
+      "Tm",
+      "G",
+      "ast_tov"
+    ],
+    "table": [
+      [
+        "Tyus Jones",
+        "WAS",
+        "66.000",
+        "7.30"
+      ]
+    ],
+    "work": [
+      {
+        "Player": "Tyus Jones",
+        "lines": [
+          "assist to turnover ratio: AST / TOV = AST 7.3 / TOV 1 = 7.30"
+        ]
+      }
+    ],
+    "narration": "Tyus Jones has the best assist-to-turnover ratio of 7.30 among players who appeared in at least 60 games.",
+    "gate": {
+      "ok": true,
+      "numbers": [
+        7.3,
+        60
+      ],
+      "unsupported": [],
+      "hints": []
+    },
+    "seconds": 98,
+    "recorded_at": "29 Dec 2026, 10:26:00 am IST",
+    "model": "openai"
+  },
+  {
+    "question": "Which players score the most points per 36 minutes while shooting above 0.60 true shooting, with at least 55 games played?",
+    "spec": {
+      "intent": "Identify players who score the most points per 36 minutes while maintaining a true shooting percentage above 0.60 and playing at least 55 games.",
+      "min_games": 55,
+      "filters": [
+        {
+          "metric": "ts_pct",
+          "op": ">=",
+          "value": 0.6
+        },
+        {
+          "metric": "G",
+          "op": ">=",
+          "value": 55
+        }
+      ],
+      "sort": {
+        "by": "pts_per36",
+        "dir": "desc"
+      },
+      "limit": 10,
+      "columns": [
+        "Player",
+        "Tm",
+        "G",
+        "pts_per36",
+        "ts_pct"
+      ],
+      "claim": "The top 10 players by points per 36 minutes with true shooting above 0.60 and at least 55 games played."
+    },
+    "dataset_rows": 733,
+    "pool": 273,
+    "kept": 94,
+    "shown": 10,
+    "columns": [
+      "Player",
+      "Tm",
+      "G",
+      "pts_per36",
+      "ts_pct"
+    ],
+    "table": [
+      [
+        "Luka Doncic",
+        "DAL",
+        "70.000",
+        "32.5",
+        "0.618"
+      ],
+      [
+        "Shai Gilgeous-Alexander",
+        "OKC",
+        "75.000",
+        "31.9",
+        "0.637"
+      ],
+      [
+        "Giannis Antetokounmpo",
+        "MIL",
+        "73.000",
+        "31.1",
+        "0.647"
+      ],
+      [
+        "Stephen Curry",
+        "GSW",
+        "74.000",
+        "29.1",
+        "0.616"
+      ],
+      [
+        "Nikola Jokic",
+        "DEN",
+        "79.000",
+        "27.5",
+        "0.650"
+      ],
+      [
+        "Jayson Tatum",
+        "BOS",
+        "74.000",
+        "27.1",
+        "0.605"
+      ],
+      [
+        "Devin Booker",
+        "PHO",
+        "68.000",
+        "27.1",
+        "0.612"
+      ],
+      [
+        "Kyrie Irving",
+        "DAL",
+        "58.000",
+        "26.3",
+        "0.607"
+      ],
+      [
+        "Kevin Durant",
+        "PHO",
+        "75.000",
+        "26.2",
+        "0.628"
+      ],
+      [
+        "LeBron James",
+        "LAL",
+        "71.000",
+        "26.2",
+        "0.630"
+      ]
+    ],
+    "work": [
+      {
+        "Player": "Luka Doncic",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 33.9 * 36 / MP 37.5 = 32.5",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 33.9 / (2 * (FGA 23.6 + 0.44 * FTA 8.7)) = 0.618"
+        ]
+      },
+      {
+        "Player": "Shai Gilgeous-Alexander",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 30.1 * 36 / MP 34 = 31.9",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 30.1 / (2 * (FGA 19.8 + 0.44 * FTA 8.7)) = 0.637"
+        ]
+      },
+      {
+        "Player": "Giannis Antetokounmpo",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 30.4 * 36 / MP 35.2 = 31.1",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 30.4 / (2 * (FGA 18.8 + 0.44 * FTA 10.7)) = 0.647"
+        ]
+      },
+      {
+        "Player": "Stephen Curry",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.4 * 36 / MP 32.7 = 29.1",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 26.4 / (2 * (FGA 19.5 + 0.44 * FTA 4.4)) = 0.616"
+        ]
+      },
+      {
+        "Player": "Nikola Jokic",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.4 * 36 / MP 34.6 = 27.5",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 26.4 / (2 * (FGA 17.9 + 0.44 * FTA 5.5)) = 0.650"
+        ]
+      },
+      {
+        "Player": "Jayson Tatum",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.9 * 36 / MP 35.7 = 27.1",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 26.9 / (2 * (FGA 19.3 + 0.44 * FTA 6.7)) = 0.605"
+        ]
+      },
+      {
+        "Player": "Devin Booker",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 27.1 * 36 / MP 36 = 27.1",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 27.1 / (2 * (FGA 19.2 + 0.44 * FTA 6.7)) = 0.612"
+        ]
+      },
+      {
+        "Player": "Kyrie Irving",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 25.6 * 36 / MP 35 = 26.3",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 25.6 / (2 * (FGA 19.5 + 0.44 * FTA 3.6)) = 0.607"
+        ]
+      },
+      {
+        "Player": "Kevin Durant",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 27.1 * 36 / MP 37.2 = 26.2",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 27.1 / (2 * (FGA 19.1 + 0.44 * FTA 5.6)) = 0.628"
+        ]
+      },
+      {
+        "Player": "LeBron James",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 25.7 * 36 / MP 35.3 = 26.2",
+          "true shooting percentage: PTS / (2 * (FGA + 0.44 * FTA)) = PTS 25.7 / (2 * (FGA 17.9 + 0.44 * FTA 5.7)) = 0.630"
+        ]
+      }
+    ],
+    "narration": "Luka Doncic scored 32.5 points per 36 minutes with a true shooting percentage of 0.618 over 70 games. Giannis Antetokounmpo scored 31.1 points per 36 minutes with a true shooting percentage of 0.647 over 73 games.",
+    "gate": {
+      "ok": true,
+      "numbers": [
+        32.5,
+        0.618,
+        70,
+        31.1,
+        0.647,
+        73
+      ],
+      "unsupported": [],
+      "hints": []
+    },
+    "seconds": 47,
+    "recorded_at": "29 Dec 2026, 10:29:56 am IST",
+    "model": "openai"
+  },
+  {
+    "question": "Who gets to the free-throw line most often per field goal attempt among players with at least 70 games?",
+    "spec": {
+      "intent": "Identify the player who has the highest ft_rate (FTA / FGA) among those who played at least 70 games in the 2023-24 regular season.",
+      "min_games": 70,
+      "filters": [
+        {
+          "metric": "G",
+          "op": ">=",
+          "value": 70
+        }
+      ],
+      "sort": {
+        "by": "ft_rate",
+        "dir": "desc"
+      },
+      "limit": 1,
+      "columns": [
+        "Player",
+        "Tm",
+        "G",
+        "ft_rate"
+      ],
+      "claim": "The player with the highest ft_rate among those with at least 70 games played."
+    },
+    "dataset_rows": 733,
+    "pool": 137,
+    "kept": 137,
+    "shown": 1,
+    "columns": [
+      "Player",
+      "Tm",
+      "G",
+      "ft_rate"
+    ],
+    "table": [
+      [
+        "Rudy Gobert",
+        "MIN",
+        "76.000",
+        "0.630"
+      ]
+    ],
+    "work": [
+      {
+        "Player": "Rudy Gobert",
+        "lines": [
+          "free throws attempted per field goal attempted: FTA / FGA = FTA 5.1 / FGA 8.1 = 0.630"
+        ]
+      }
+    ],
+    "narration": "Rudy Gobert has the highest free-throw rate at 0.630 among players with at least 70 games.",
+    "gate": {
+      "ok": true,
+      "numbers": [
+        0.63,
+        70
+      ],
+      "unsupported": [],
+      "hints": []
+    },
+    "seconds": 52,
+    "recorded_at": "29 Dec 2026, 10:31:02 am IST",
+    "model": "openai"
+  }
+]

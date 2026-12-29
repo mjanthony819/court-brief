@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Court Brief - ask a stats question, get the rows and the arithmetic</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <h1>Court Brief</h1>
+    <p class="lede">Ask a question about the 2023-24 NBA season in plain English. A model turns it into a query over one
+    published stats file, plain code computes the answer, and every number on the page shows the rows and the arithmetic
+    behind it. The model never states a number itself.</p>
+    <p class="provenance" id="provenance">Loading the stats file...</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="ask">
+    <label for="question" class="label">Your question</label>
+    <textarea id="question" rows="3" spellcheck="false">Which players take at least 40 percent of their shots from three and still post a true shooting number above the league average, among players who appeared in 50 games or more?</textarea>
+    <div class="row">
+      <button id="ask" class="primary">Ask</button>
+      <span class="hint" id="status"></span>
+    </div>
+    <div class="examples" id="examples"></div>
+    <details class="settings">
+      <summary>Model settings</summary>
+      <p class="small">The app calls an OpenAI-compatible endpoint. The default is a free public one with a slow rate
+      limit, so a live run takes about a minute. Leave the key empty unless you have your own.</p>
+      <label class="small">Endpoint <input id="endpoint" placeholder="https://text.pollinations.ai/openai" /></label>
+      <label class="small">Model <input id="model" placeholder="openai" /></label>
+      <label class="small">Key <input id="key" type="password" placeholder="optional" /></label>
+      <button id="save-settings" class="ghost">Save settings</button>
+    </details>
+  </section>
+
+  <section id="output" class="output" hidden>
+    <div class="trace" id="trace"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="label">What the model asked for</span>
+        <span class="small" id="intent"></span>
+      </div>
+      <pre id="spec" class="spec"></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="label">The rows the code returned</span>
+        <span class="small" id="rowcount"></span>
+      </div>
+      <div class="table-scroll"><table id="table"></table></div>
+    </div>
+
+    <div class="panel" id="work-panel">
+      <div class="panel-head"><span class="label">The arithmetic, one line per derived number</span></div>
+      <div id="work" class="work"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="label">The model's summary, checked</span>
+        <span class="badge" id="gate-badge"></span>
+      </div>
+      <p id="narration" class="narration"></p>
+      <div id="gate-detail" class="gate-detail"></div>
+    </div>
+  </section>
+
+  <section class="recorded">
+    <div class="panel-head"><span class="label">Recorded runs</span></div>
+    <p class="small">Real runs saved to <code>runs.json</code>, kept exactly as they came out, including the one where
+    the number gate caught the model misreading a rate. Click one to see it.</p>
+    <div id="recorded-list" class="examples"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="small">Data: the 2023-24 NBA regular-season per-game table (733 players), bundled in
+  <code>players-2023-24.csv</code> with its source and columns in <code>SOURCE.md</code>. The app reads that
+  file only, makes no network request for data and needs no key. The model call is the only network use.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
