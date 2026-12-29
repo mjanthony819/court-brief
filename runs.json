@@ -395,22 +395,20 @@
         ]
       }
     ],
-    "narration": "Grayson Allen shot 64.8 percent from three and posted a true shooting percentage of 0.676 in 75 games. Obi Toppin shot 43.7 percent from three and posted a true shooting percentage of 0.675 in 82 games.",
+    "narration": "Grayson Allen took the highest share of his shots from three of anyone here, at 0.648, and still posted a true shooting percentage of 0.676. Obi Toppin made 0.437 of his shots from three and posted a true shooting percentage of 0.675.",
     "gate": {
       "ok": true,
       "numbers": [
-        64.8,
+        0.648,
         0.676,
-        75,
-        43.7,
-        0.675,
-        82
+        0.437,
+        0.675
       ],
       "unsupported": [],
       "hints": []
     },
     "seconds": 52,
-    "recorded_at": "29 Dec 2026, 10:23:58 am IST",
+    "recorded_at": "29 Dec 2026, 10:50:52 am IST",
     "model": "openai"
   },
   {
@@ -1100,6 +1098,179 @@
     },
     "seconds": 50,
     "recorded_at": "29 Dec 2026, 10:44:13 am IST",
+    "model": "openai"
+  },
+  {
+    "question": "Which players score the most points per 36 minutes, and how far above the median player in this file are they?",
+    "spec": {
+      "intent": "Identify top point-per-36 scorers and quantify their gap above the median",
+      "min_games": 40,
+      "filters": [
+        {
+          "metric": "pts_per36",
+          "op": ">=",
+          "value": 25
+        }
+      ],
+      "sort": {
+        "by": "pts_per36",
+        "dir": "desc"
+      },
+      "limit": 10,
+      "columns": [
+        "Player",
+        "Tm",
+        "G",
+        "pts_per36"
+      ],
+      "claim": "Top point-per-36 scorers exceed the median pts_per36 by the stated margin"
+    },
+    "dataset_rows": 733,
+    "pool": 375,
+    "kept": 22,
+    "shown": 10,
+    "columns": [
+      "Player",
+      "Tm",
+      "G",
+      "pts_per36"
+    ],
+    "table": [
+      [
+        "Luka Doncic",
+        "DAL",
+        "70.000",
+        "32.5"
+      ],
+      [
+        "Shai Gilgeous-Alexander",
+        "OKC",
+        "75.000",
+        "31.9"
+      ],
+      [
+        "Giannis Antetokounmpo",
+        "MIL",
+        "73.000",
+        "31.1"
+      ],
+      [
+        "Jalen Brunson",
+        "NYK",
+        "77.000",
+        "29.2"
+      ],
+      [
+        "Stephen Curry",
+        "GSW",
+        "74.000",
+        "29.1"
+      ],
+      [
+        "Nikola Jokic",
+        "DEN",
+        "79.000",
+        "27.5"
+      ],
+      [
+        "Donovan Mitchell",
+        "CLE",
+        "55.000",
+        "27.1"
+      ],
+      [
+        "Jayson Tatum",
+        "BOS",
+        "74.000",
+        "27.1"
+      ],
+      [
+        "Devin Booker",
+        "PHO",
+        "68.000",
+        "27.1"
+      ],
+      [
+        "De'Aaron Fox",
+        "SAC",
+        "74.000",
+        "26.7"
+      ]
+    ],
+    "work": [
+      {
+        "Player": "Luka Doncic",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 33.9 * 36 / MP 37.5 = 32.5"
+        ]
+      },
+      {
+        "Player": "Shai Gilgeous-Alexander",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 30.1 * 36 / MP 34 = 31.9"
+        ]
+      },
+      {
+        "Player": "Giannis Antetokounmpo",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 30.4 * 36 / MP 35.2 = 31.1"
+        ]
+      },
+      {
+        "Player": "Jalen Brunson",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 28.7 * 36 / MP 35.4 = 29.2"
+        ]
+      },
+      {
+        "Player": "Stephen Curry",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.4 * 36 / MP 32.7 = 29.1"
+        ]
+      },
+      {
+        "Player": "Nikola Jokic",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.4 * 36 / MP 34.6 = 27.5"
+        ]
+      },
+      {
+        "Player": "Donovan Mitchell",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.6 * 36 / MP 35.3 = 27.1"
+        ]
+      },
+      {
+        "Player": "Jayson Tatum",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.9 * 36 / MP 35.7 = 27.1"
+        ]
+      },
+      {
+        "Player": "Devin Booker",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 27.1 * 36 / MP 36 = 27.1"
+        ]
+      },
+      {
+        "Player": "De'Aaron Fox",
+        "lines": [
+          "points per 36 minutes: PTS * 36 / MP = PTS 26.6 * 36 / MP 35.9 = 26.7"
+        ]
+      }
+    ],
+    "narration": "Luka Doncic scored the most points per 36 minutes at 32.5, and Shai Gilgeous-Alexander was second at 31.9. Both players are well above the median, with Doncic leading the group.",
+    "gate": {
+      "ok": true,
+      "numbers": [
+        32.5,
+        31.9
+      ],
+      "unsupported": [],
+      "hints": []
+    },
+    "seconds": 97,
+    "recorded_at": "29 Dec 2026, 10:52:37 am IST",
     "model": "openai"
   }
 ]
